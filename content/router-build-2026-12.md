@@ -56,11 +56,18 @@ How it was prepared:
 | IoT | Smart-home devices | Internet only | Live |
 | Guest | Visitors | Internet only | Live |
 | **Servers** | Home server, later a second (failover) server | **Internet only.** Nothing else in the house; the router only for DNS and DHCP | Planned |
+| **Bench** | The repair-desk switch: customer computers, test rigs, anything plugged in temporarily | **Internet only**, plus the servers' published services like a guest. Never the house, the servers' admin side or the router's management. The owner's desk can reach in to service a machine | Planned |
 
 The **server segment** is the next step. Public services are forwarded from
 the internet to the server segment only, and only the few ports they need.
 If a server is ever compromised, the attacker lands in a segment that can
-reach the internet and nothing else in the house. One admin workstation
+reach the internet and nothing else in the house.
+
+The **bench segment** does the same for the repair desk. Customer computers
+often arrive infected, so everything plugged into the desk switch lands in a
+segment that reaches the internet and nothing in the house. An unmanaged
+switch can't keep bench machines apart from each other, so the owner's own
+laptop reaches the house over the private VPN rather than through the bench. One admin workstation
 keeps SSH access to the servers for deploys and maintenance.
 
 Admin access to the servers also runs over a private mesh VPN. That path
@@ -82,7 +89,10 @@ flowchart TB
   AP --- IOT[IoT<br/>internet only]
   AP --- GUEST[Guest<br/>internet only]
   SW --- SRV[Servers segment<br/>home server · failover server]
+  SW --- BENCH[Bench segment<br/>repair desk · internet only]
   MAIN -. admin SSH .-> SRV
+  MAIN -. service access .-> BENCH
+  BENCH -->|internet only| R
   SRV -->|internet only| R
 ```
 
@@ -121,5 +131,6 @@ filter without a full rollback.
 | Network card for the house side | Arrived, to fit | 16 Dec 2026 |
 | Rehearsal on the bench | Planned | once the card is fitted |
 | Cutover | Planned | a night change window after the rehearsal; date not set |
-| Server segment | Planned | a later night, after cutover |
+| Server segment | Planned | the first change window after a clean cutover |
+| Bench segment | Planned | with the server segment |
 | Failover server and new eight-drive array | Planned | after cutover; drives are being tested now |
