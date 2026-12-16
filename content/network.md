@@ -3,6 +3,11 @@
 This page covers design principles and plans only. Addresses, layout,
 access methods and product specifics are left out on purpose.
 
+> **December 2026 update:** the dedicated router is built and staged, and
+> four segments are live. See [router-build-2026-12.md](router-build-2026-12.md)
+> for the current state, the server segment and the cutover plan. The
+> sections below are the original October design.
+
 ## Today
 
 - The home server handles routing, the firewall, DHCP and network-wide

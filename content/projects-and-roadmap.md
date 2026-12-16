@@ -52,9 +52,19 @@ Routing moves to a dedicated router appliance, so server maintenance and
 network uptime no longer depend on each other. The current setup is kept
 as a tested fallback.
 
+**December 2026:** a reused small-form-factor desktop is built, health-tested
+and staged as the router, with the DNS filter moved onto it. Cutover follows a
+bench rehearsal once its second network card is fitted. Details and status:
+[router-build-2026-12.md](router-build-2026-12.md).
+
 ### 4. Network segmentation
 Separate segments for work devices, smart-home devices, guests and
 cameras. See [network.md](network.md).
+
+**December 2026:** Main, Home, IoT and Guest segments are live. Next is an
+isolated **server segment** that can reach the internet and nothing else in the
+house, with public services forwarded only to it. See
+[router-build-2026-12.md](router-build-2026-12.md#segments).
 
 ### 5. Security cameras
 - A local NVR runs on the reserved security mini PC, using hardware video

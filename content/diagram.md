@@ -24,6 +24,9 @@ flowchart TB
   UPS[[UPS]] -. coordinated shutdown .-> HS & BS
 ```
 
+The December 2026 router build and the planned segments have their own
+diagram in [router-build-2026-12.md](router-build-2026-12.md#segments).
+
 ## Agent fleet
 
 ```mermaid

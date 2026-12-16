@@ -5,7 +5,7 @@ build server that run the business's apps, file storage and home network,
 plus a fleet of five AI agents that runs day-to-day operations.
 
 Everything here was written in October 2026 from a live audit of the
-running systems. Anything that wasn't inspected directly is labelled as
+running systems, and updated in December 2026 for the router build. Anything that wasn't inspected directly is labelled as
 such.
 
 > **Publication note:** this repo is public. It describes the homelab by
@@ -20,7 +20,7 @@ such.
 | Machines | Home server (always on), build/compute server, development laptop |
 | Storage | Redundant disk array (survives two disk failures), holding self-hosted file sync |
 | Services | Self-hosted file sync, two in-house business apps, a SaaS product, mail, network-wide ad blocking, push alerts and the business website |
-| Network | Self-hosted routing and firewall. A move to a dedicated router appliance with network segmentation is underway |
+| Network | Self-hosted routing and firewall, with four network segments live. A dedicated router box is built and staged; an isolated server segment follows the cutover |
 | Operations | Five persistent Claude Code agents with defined roles, cross-agent delegation and a daily fleet audit |
 | Power | UPS with automatic, coordinated shutdown across machines |
 
@@ -30,6 +30,7 @@ such.
 |---|---|
 | [content/hardware.md](content/hardware.md) | Hardware inventory |
 | [content/network.md](content/network.md) | Network design principles and the planned segmentation |
+| [content/router-build-2026-12.md](content/router-build-2026-12.md) | December 2026: the dedicated router build, the segments, the cutover plan and its status |
 | [content/services.md](content/services.md) | What runs, and what it's for |
 | [content/agent-fleet.md](content/agent-fleet.md) | The AI agent fleet: roles, delegation, guardrails, daily audit |
 | [content/monitoring-and-backups.md](content/monitoring-and-backups.md) | Monitoring, alerting and the backup rebuild |
